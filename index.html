@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Roshan Basnet | IT Portfolio</title>
 
-<style>
+<!-- AOS Animation Library CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
 
+<style>
 *{
 margin:0;
 padding:0;
@@ -33,6 +34,7 @@ padding:15px 6%;
 display:flex;
 justify-content:space-between;
 align-items:center;
+box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
 .logo{
@@ -51,6 +53,7 @@ nav a{
 color:white;
 text-decoration:none;
 font-size:14px;
+transition: color 0.3s;
 }
 
 nav a:hover{
@@ -61,13 +64,18 @@ color:#60a5fa;
 border:0;
 background:#374151;
 color:white;
-padding:7px 10px;
+padding:7px 12px;
 border-radius:8px;
 cursor:pointer;
+font-weight: bold;
+transition: background 0.3s;
+}
+
+.control:hover{
+background:#4b5563;
 }
 
 /* HERO */
-
 .hero{
 min-height:90vh;
 display:flex;
@@ -97,9 +105,10 @@ color:#2563eb;
 }
 
 .hero p{
-font-size:20px;
+font-size:22px;
 color:#4b5563;
 margin:10px 0 25px;
+min-height: 35px;
 }
 
 .btn{
@@ -112,6 +121,9 @@ text-decoration:none;
 border-radius:30px;
 font-weight:bold;
 transition:.3s;
+border: none;
+cursor: pointer;
+font-size: 14px;
 }
 
 .btn:hover{
@@ -120,7 +132,6 @@ background:#1d4ed8;
 }
 
 /* SECTIONS */
-
 section{
 padding:80px 7%;
 }
@@ -132,7 +143,6 @@ margin-bottom:45px;
 }
 
 /* ABOUT */
-
 .about{
 max-width:900px;
 margin:auto;
@@ -141,7 +151,6 @@ font-size:18px;
 }
 
 /* EDUCATION */
-
 .education{
 max-width:800px;
 margin:auto;
@@ -156,10 +165,9 @@ box-shadow:0 8px 25px rgba(0,0,0,.07);
 }
 
 /* CARDS */
-
 .cards{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
 gap:25px;
 }
 
@@ -170,6 +178,9 @@ border-radius:18px;
 text-align:center;
 box-shadow:0 8px 25px rgba(0,0,0,.08);
 transition:.3s;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
 }
 
 .card:hover{
@@ -178,10 +189,10 @@ transform:translateY(-8px);
 
 .icon{
 font-size:45px;
+margin-bottom: 10px;
 }
 
 /* SKILLS */
-
 .skill{
 max-width:800px;
 margin:20px auto;
@@ -191,6 +202,7 @@ margin:20px auto;
 display:flex;
 justify-content:space-between;
 font-weight:bold;
+margin-bottom: 6px;
 }
 
 .skill-bar{
@@ -203,10 +215,10 @@ overflow:hidden;
 .progress{
 height:100%;
 background:#2563eb;
+border-radius: 20px;
 }
 
 /* PHOTOGRAPHY */
-
 .photo-grid{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
@@ -221,10 +233,15 @@ display:flex;
 justify-content:center;
 align-items:center;
 font-size:55px;
+box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+transition: transform 0.3s;
+}
+
+.photo-box:hover {
+transform: scale(1.03);
 }
 
 /* STRENGTH */
-
 .strength{
 text-align:center;
 background:#eff6ff;
@@ -233,10 +250,10 @@ background:#eff6ff;
 .strength h3{
 font-size:28px;
 color:#2563eb;
+margin-bottom: 15px;
 }
 
 /* GOAL */
-
 .goal{
 background:#111827;
 color:white;
@@ -250,9 +267,37 @@ font-size:19px;
 }
 
 /* CONTACT */
-
 .contact{
 text-align:center;
+}
+
+.contact-form {
+max-width: 550px;
+margin: 0 auto;
+display: flex;
+flex-direction: column;
+gap: 15px;
+background: white;
+padding: 35px;
+border-radius: 18px;
+box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+text-align: left;
+}
+
+.contact-form input,
+.contact-form textarea {
+width: 100%;
+padding: 14px;
+border-radius: 10px;
+border: 1px solid #d1d5db;
+font-size: 15px;
+outline: none;
+transition: border-color 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+border-color: #2563eb;
 }
 
 footer{
@@ -263,10 +308,13 @@ padding:25px;
 }
 
 /* DARK MODE */
-
 body.dark-mode{
 background:#0f172a;
 color:#f8fafc;
+}
+
+body.dark-mode header{
+background:#1e293b;
 }
 
 body.dark-mode .hero{
@@ -278,9 +326,17 @@ color:#cbd5e1;
 }
 
 body.dark-mode .card,
-body.dark-mode .edu-box{
+body.dark-mode .edu-box,
+body.dark-mode .contact-form{
 background:#1e293b;
 color:white;
+}
+
+body.dark-mode .contact-form input,
+body.dark-mode .contact-form textarea {
+background:#0f172a;
+color:white;
+border:1px solid #334155;
 }
 
 body.dark-mode .strength{
@@ -292,627 +348,194 @@ background:#1e293b;
 }
 
 /* MOBILE */
-
 @media(max-width:768px){
-
 header{
 flex-direction:column;
 gap:12px;
 }
-
 nav{
 justify-content:center;
 gap:8px;
 }
-
 nav a{
 font-size:12px;
 }
-
 .hero h1{
 font-size:36px;
 }
-
 .hero p{
 font-size:17px;
 }
-
 section{
 padding:60px 5%;
 }
-
 }
-
 </style>
 </head>
-
 
 <body>
 
 <!-- HEADER -->
-
 <header>
-
-<div class="logo">
-Roshan Basnet
-</div>
-
+<div class="logo">Roshan Basnet</div>
 <nav>
-
 <a href="#about" data-en="About" data-ja="私について">About</a>
-
 <a href="#education" data-en="Education" data-ja="学歴">Education</a>
-
 <a href="#skills" data-en="Skills" data-ja="スキル">Skills</a>
-
 <a href="#projects" data-en="Projects" data-ja="プロジェクト">Projects</a>
-
 <a href="#hobby" data-en="Hobby" data-ja="趣味">Hobby</a>
-
 <a href="#goal" data-en="Goal" data-ja="目標">Goal</a>
-
 <a href="#contact" data-en="Contact" data-ja="お問い合わせ">Contact</a>
-
-<button class="control" onclick="language()">🇯🇵 日本語</button>
-
+<button class="control" id="langBtn" onclick="toggleLanguage()">🇯🇵 日本語</button>
 <button class="control" onclick="darkMode()">🌙</button>
-
 </nav>
-
 </header>
 
-
 <!-- HERO -->
-
-<section class="hero">
-
+<section class="hero" data-aos="fade-in">
 <div>
-
 <img src="roshan.jpg" class="profile" alt="Roshan Basnet">
-
-<h1>
+<h1 data-en="Hello, I'm <span>Roshan</span>" data-ja="こんにちは、<span>ロサン</span>です">
 Hello, I'm <span>Roshan</span>
 </h1>
-
-<p id="hero">
-IT Student • Future Developer • Photographer
-</p>
-
-<a href="#projects" class="btn" id="projectBtn">
-View My Projects
-</a>
-
-<a href="#contact" class="btn" id="contactBtn">
-Contact Me
-</a>
-
-<a href="cv.pdf" class="btn" target="_blank">
-📄 CV / Resume
-</a>
-
+<p id="typing-text"></p>
+<div>
+<a href="#projects" class="btn" data-en="View My Projects" data-ja="プロジェクトを見る">View My Projects</a>
+<a href="#contact" class="btn" data-en="Contact Me" data-ja="お問い合わせ">Contact Me</a>
+<a href="cv.pdf" class="btn" target="_blank" data-en="📄 CV / Resume" data-ja="📄 履歴書">📄 CV / Resume</a>
 </div>
-
+</div>
 </section>
 
-
 <!-- ABOUT -->
-
-<section id="about">
-
-<h2 class="title" id="aboutTitle">
-About Me
-</h2>
-
+<section id="about" data-aos="fade-up">
+<h2 class="title" data-en="About Me" data-ja="私について">About Me</h2>
 <div class="about">
-
-<p id="about1">
+<p data-en="Hello! My name is Roshan Basnet. I am from Nepal and currently living in Osaka, Japan. I am studying IT at Nara Computer Senmon Gakko." data-ja="こんにちは。ロサン・バスネットです。ネパール出身で、現在大阪に住んでいます。奈良コンピュータ専門学校でITを勉強しています。">
 Hello! My name is Roshan Basnet. I am from Nepal and currently living in Osaka, Japan.
 I am studying IT at Nara Computer Senmon Gakko.
 </p>
-
 <br>
-
-<p id="about2">
+<p data-en="I am interested in programming, web development and new technology. I want to improve my skills and become a professional IT engineer in Japan." data-ja="プログラミング、Web開発、新しい技術に興味があります。将来はプロのITエンジニアになり、日本のIT会社で働くことが目標です。">
 I am interested in programming, web development and new technology.
 I want to improve my skills and become a professional IT engineer in Japan.
 </p>
-
 </div>
-
 </section>
-
 
 <!-- EDUCATION -->
-
-<section id="education">
-
-<h2 class="title" id="educationTitle">
-Education
-</h2>
-
+<section id="education" data-aos="fade-up">
+<h2 class="title" data-en="Education" data-ja="学歴">Education</h2>
 <div class="education">
-
 <div class="edu-box">
-
-<h3>
-🎓 Nara Computer Senmon Gakko
-</h3>
-
-<p id="educationText">
-IT Course • 3-Year Program
-</p>
-
-<p>
-Japan 🇯🇵
-</p>
-
-<p id="educationGoal">
-Expected Graduation: 2028
-</p>
-
+<h3>🎓 Nara Computer Senmon Gakko</h3>
+<p data-en="IT Course • 3-Year Program" data-ja="ITコース・3年間のプログラム">IT Course • 3-Year Program</p>
+<p>Japan 🇯🇵</p>
+<p data-en="Expected Graduation: 2028" data-ja="卒業予定：2028年">Expected Graduation: 2028</p>
 </div>
-
 </div>
-
 </section>
-
 
 <!-- SKILLS -->
-
-<section id="skills">
-
-<h2 class="title" id="skillsTitle">
-My Skills
-</h2>
-
+<section id="skills" data-aos="fade-up">
+<h2 class="title" data-en="My Skills" data-ja="スキル">My Skills</h2>
 <div class="skill">
-
-<div class="skill-name">
-<span>HTML</span>
-<span>80%</span>
+<div class="skill-name"><span>HTML</span><span>80%</span></div>
+<div class="skill-bar"><div class="progress" style="width:80%"></div></div>
 </div>
-
-<div class="skill-bar">
-<div class="progress" style="width:80%"></div>
-</div>
-
-</div>
-
-
 <div class="skill">
-
-<div class="skill-name">
-<span>CSS</span>
-<span>70%</span>
+<div class="skill-name"><span>CSS</span><span>70%</span></div>
+<div class="skill-bar"><div class="progress" style="width:70%"></div></div>
 </div>
-
-<div class="skill-bar">
-<div class="progress" style="width:70%"></div>
-</div>
-
-</div>
-
-
 <div class="skill">
-
-<div class="skill-name">
-<span>JavaScript</span>
-<span>45%</span>
+<div class="skill-name"><span>JavaScript</span><span>45%</span></div>
+<div class="skill-bar"><div class="progress" style="width:45%"></div></div>
 </div>
-
-<div class="skill-bar">
-<div class="progress" style="width:45%"></div>
-</div>
-
-</div>
-
-
 <div class="skill">
-
-<div class="skill-name">
-<span>Java</span>
-<span>35%</span>
+<div class="skill-name"><span>Java</span><span>35%</span></div>
+<div class="skill-bar"><div class="progress" style="width:35%"></div></div>
 </div>
-
-<div class="skill-bar">
-<div class="progress" style="width:35%"></div>
-</div>
-
-</div>
-
 </section>
-
 
 <!-- PROJECTS -->
-
-<section id="projects">
-
-<h2 class="title" id="projectsTitle">
-My Projects
-</h2>
-
+<section id="projects" data-aos="fade-up">
+<h2 class="title" data-en="My Projects" data-ja="プロジェクト">My Projects</h2>
 <div class="cards">
-
-
 <div class="card">
-
+<div>
 <div class="icon">🌐</div>
-
-<h3 id="p1title">
-Personal Portfolio
-</h3>
-
-<p id="p1text">
-A responsive personal portfolio website built with HTML and CSS.
-</p>
-
-<a href="#" class="btn">
-GitHub
-</a>
-
+<h3 data-en="Personal Portfolio" data-ja="ポートフォリオサイト">Personal Portfolio</h3>
+<p data-en="A responsive personal portfolio website built with HTML and CSS." data-ja="HTMLとCSSを使って作ったレスポンシブなポートフォリオサイトです。">A responsive personal portfolio website built with HTML and CSS.</p>
+</div>
+<div style="margin-top:20px;">
+<a href="https://github.com/roshanbasnet" target="_blank" class="btn" style="padding:8px 16px; font-size:13px;" data-en="GitHub" data-ja="GitHub">GitHub</a>
+</div>
 </div>
 
-
 <div class="card">
-
+<div>
 <div class="icon">☕</div>
-
-<h3 id="p2title">
-Java Learning
-</h3>
-
-<p id="p2text">
-Learning Java programming from beginner level and creating small programs.
-</p>
-
-<a href="#" class="btn">
-View Project
-</a>
-
+<h3 data-en="Java Learning" data-ja="Javaの勉強">Java Learning</h3>
+<p data-en="Learning Java programming from beginner level and creating small programs." data-ja="初心者からJavaプログラミングを勉強しています。">Learning Java programming from beginner level and creating small programs.</p>
 </div>
-
+<div style="margin-top:20px;">
+<a href="https://github.com/roshanbasnet" target="_blank" class="btn" style="padding:8px 16px; font-size:13px;" data-en="View Project" data-ja="詳細を見る">View Project</a>
+</div>
+</div>
 
 <div class="card">
-
+<div>
 <div class="icon">💻</div>
-
-<h3 id="p3title">
-IT Student Project
-</h3>
-
-<p id="p3text">
-Simple IT projects created during my computer school studies.
-</p>
-
-<a href="#" class="btn">
-View Project
-</a>
-
+<h3 data-en="IT Student Project" data-ja="IT学生プロジェクト">IT Student Project</h3>
+<p data-en="Simple IT projects created during my computer school studies." data-ja="専門学校で勉強しながら簡単なITプロジェクトを作っています。">Simple IT projects created during my computer school studies.</p>
 </div>
-
+<div style="margin-top:20px;">
+<a href="https://github.com/roshanbasnet" target="_blank" class="btn" style="padding:8px 16px; font-size:13px;" data-en="View Project" data-ja="詳細を見る">View Project</a>
 </div>
-
+</div>
+</div>
 </section>
-
 
 <!-- HOBBY -->
-
-<section id="hobby">
-
-<h2 class="title" id="hobbyTitle">
-My Hobbies
-</h2>
-
+<section id="hobby" data-aos="fade-up">
+<h2 class="title" data-en="My Hobbies" data-ja="趣味">My Hobbies</h2>
 <div class="cards">
-
-
 <div class="card">
-
 <div class="icon">📸</div>
-
-<h3 id="h1">
-Photography
-</h3>
-
-<p id="h1text">
-I enjoy taking photos and capturing beautiful moments.
-</p>
-
+<h3 data-en="Photography" data-ja="写真撮影">Photography</h3>
+<p data-en="I enjoy taking photos and capturing beautiful moments." data-ja="写真を撮って、きれいな瞬間を残すことが好きです。">I enjoy taking photos and capturing beautiful moments.</p>
 </div>
-
-
 <div class="card">
-
 <div class="icon">🚲</div>
-
-<h3 id="h2">
-Cycling
-</h3>
-
-<p id="h2text">
-I like travelling by bicycle and exploring different places.
-</p>
-
+<h3 data-en="Cycling" data-ja="サイクリング">Cycling</h3>
+<p data-en="I like travelling by bicycle and exploring different places." data-ja="自転車でいろいろな場所へ行くことが好きです。">I like travelling by bicycle and exploring different places.</p>
 </div>
-
-
 <div class="card">
-
 <div class="icon">🎬</div>
-
-<h3 id="h3">
-Video Editing
-</h3>
-
-<p id="h3text">
-I enjoy making videos and editing creative content.
-</p>
-
+<h3 data-en="Video Editing" data-ja="動画編集">Video Editing</h3>
+<p data-en="I enjoy making videos and editing creative content." data-ja="動画を作ったり編集したりすることが好きです。">I enjoy making videos and editing creative content.</p>
 </div>
-
-
 <div class="card">
-
 <div class="icon">🌿</div>
-
-<h3 id="h4">
-Nature
-</h3>
-
-<p id="h4text">
-I love walking in nature and enjoying beautiful scenery.
-</p>
-
+<h3 data-en="Nature" data-ja="自然">Nature</h3>
+<p data-en="I love walking in nature and enjoying beautiful scenery." data-ja="自然の中を歩いたり、きれいな景色を見ることが好きです。">I love walking in nature and enjoying beautiful scenery.</p>
 </div>
-
 </div>
-
 </section>
-
 
 <!-- PHOTOGRAPHY -->
-
-<section>
-
-<h2 class="title">
-📸 My Photography
-</h2>
-
+<section data-aos="fade-up">
+<h2 class="title" data-en="📸 My Photography" data-ja="📸 マイフォトギャラリー">📸 My Photography</h2>
 <div class="photo-grid">
-
 <div class="photo-box">📷</div>
-
 <div class="photo-box">🌄</div>
-
 <div class="photo-box">🌿</div>
-
 <div class="photo-box">🚲</div>
-
 </div>
-
-<p style="text-align:center;margin-top:20px;">
+<p style="text-align:center;margin-top:20px;" data-en="You can replace these boxes with your own photographs." data-ja="お気に入りの写真に入れ替えることができます。">
 You can replace these boxes with your own photographs.
 </p>
-
 </section>
-
 
 <!-- STRENGTH -->
-
-<section class="strength">
-
-<h2 class="title">
-💪 My Strength
-</h2>
-
-<h3>
-継続力（けいぞくりょく）
-</h3>
-
-<p id="strengthText">
-I keep trying until I solve a problem. I believe that continuous effort is the key to success.
-</p>
-
-</section>
-
-
-<!-- GOAL -->
-
-<section id="goal" class="goal">
-
-<h2 class="title" id="goalTitle">
-My Goal
-</h2>
-
-<p id="goalText">
-My goal is to become a professional IT engineer.
-I want to improve my programming skills, learn new technologies
-and get a good IT job in Japan after graduating in 2028.
-</p>
-
-<br>
-
-<a href="#contact" class="btn">
-Let's Connect
-</a>
-
-</section>
-
-
-<!-- CONTACT -->
-
-<section id="contact" class="contact">
-
-<h2 class="title" id="contactTitle">
-Contact Me
-</h2>
-
-<p id="contactText">
-Thank you for visiting my portfolio.
-I would be happy to connect with you.
-</p>
-
-<br>
-
-<!-- Replace # with your real links later -->
-
-<a href="#" class="btn">
-GitHub
-</a>
-
-<a href="#" class="btn">
-Instagram
-</a>
-
-<a href="#" class="btn">
-LinkedIn
-</a>
-
-</section>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-<p>
-© 2026 Roshan Basnet | IT Student Portfolio
-</p>
-
-<p>
-Made with ❤️ using HTML, CSS & JavaScript
-</p>
-
-</footer>
-
-
-<script>
-
-let jp = false;
-
-
-/* DARK MODE */
-
-function darkMode(){
-
-document.body.classList.toggle("dark-mode");
-
-}
-
-
-/* LANGUAGE */
-
-function language(){
-
-jp = !jp;
-
-if(jp){
-
-document.getElementById("hero").textContent =
-"IT学生・将来のエンジニア・写真好き";
-
-document.getElementById("projectBtn").textContent =
-"プロジェクトを見る";
-
-document.getElementById("contactBtn").textContent =
-"お問い合わせ";
-
-document.getElementById("aboutTitle").textContent =
-"私について";
-
-document.getElementById("about1").textContent =
-"こんにちは。ロサン・バスネットです。ネパール出身で、現在大阪に住んでいます。奈良コンピュータ専門学校でITを勉強しています。";
-
-document.getElementById("about2").textContent =
-"プログラミング、Web開発、新しい技術に興味があります。将来はプロのITエンジニアになり、日本のIT会社で働くことが目標です。";
-
-document.getElementById("educationTitle").textContent =
-"学歴";
-
-document.getElementById("educationText").textContent =
-"ITコース・3年間のプログラム";
-
-document.getElementById("educationGoal").textContent =
-"卒業予定：2028年";
-
-document.getElementById("skillsTitle").textContent =
-"スキル";
-
-document.getElementById("projectsTitle").textContent =
-"プロジェクト";
-
-document.getElementById("p1title").textContent =
-"ポートフォリオサイト";
-
-document.getElementById("p1text").textContent =
-"HTMLとCSSを使って作ったレスポンシブなポートフォリオサイトです。";
-
-document.getElementById("p2title").textContent =
-"Javaの勉強";
-
-document.getElementById("p2text").textContent =
-"初心者からJavaプログラミングを勉強しています。";
-
-document.getElementById("p3title").textContent =
-"IT学生プロジェクト";
-
-document.getElementById("p3text").textContent =
-"専門学校で勉強しながら簡単なITプロジェクトを作っています。";
-
-document.getElementById("hobbyTitle").textContent =
-"趣味";
-
-document.getElementById("h1").textContent =
-"写真撮影";
-
-document.getElementById("h1text").textContent =
-"写真を撮って、きれいな瞬間を残すことが好きです。";
-
-document.getElementById("h2").textContent =
-"サイクリング";
-
-document.getElementById("h2text").textContent =
-"自転車でいろいろな場所へ行くことが好きです。";
-
-document.getElementById("h3").textContent =
-"動画編集";
-
-document.getElementById("h3text").textContent =
-"動画を作ったり編集したりすることが好きです。";
-
-document.getElementById("h4").textContent =
-"自然";
-
-document.getElementById("h4text").textContent =
-"自然の中を歩いたり、きれいな景色を見ることが好きです。";
-
-document.getElementById("strengthText").textContent =
-"問題を解決するまであきらめずに努力します。継続することが成功につながると考えています。";
-
-document.getElementById("goalTitle").textContent =
-"目標";
-
-document.getElementById("goalText").textContent =
-"プロのITエンジニアになることが私の目標です。プログラミングのスキルを高め、新しい技術を学び、2028年の卒業後に日本の良いIT会社で働きたいです。";
-
-document.getElementById("contactTitle").textContent =
-"お問い合わせ";
-
-document.getElementById("contactText").textContent =
-"ポートフォリオを見ていただき、ありがとうございます。ぜひつながりましょう。";
-
-document.querySelector(".control").textContent =
-"🇬🇧 English";
-
-}else{
-
-location.reload();
-
-}
-
-}
-
-</script>
-
-</body>
-</html>
+<section class="strength" data-aos="fade-up
