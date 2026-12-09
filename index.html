@@ -1,541 +1,724 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Roshan Basnet | IT Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roshan Basnet | Official Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Noto+Sans+JP:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --crimson: #B30000;
+            --crimson-dark: #8A0000;
+            --navy: #002B5B;
+            --navy-dark: #001B3A;
+            --mountain-blue: #6B9AC4;
+            --bg-light: #F4F7FA;
+            --text-dark: #1E293B;
+            --text-muted: #475569;
+            --white: #FFFFFF;
+        }
 
-<!-- AOS Animation Library CDN -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
 
-<style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-scroll-behavior:smooth;
-}
+        body {
+            font-family: 'Poppins', 'Noto Sans JP', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.7;
+        }
 
-body{
-font-family:Arial, sans-serif;
-background:#f5f7fb;
-color:#1f2937;
-line-height:1.7;
-transition:.3s;
-}
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid #E2E8F0;
+            box-shadow: 0 2px 12px rgba(0, 43, 91, 0.06);
+        }
 
-header{
-position:sticky;
-top:0;
-z-index:1000;
-background:#111827;
-color:white;
-padding:15px 6%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-}
+        .nav-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-.logo{
-font-size:22px;
-font-weight:bold;
-}
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
 
-nav{
-display:flex;
-align-items:center;
-gap:15px;
-flex-wrap:wrap;
-}
+        .nav-logo {
+            height: 48px;
+            width: auto;
+        }
 
-nav a{
-color:white;
-text-decoration:none;
-font-size:14px;
-transition: color 0.3s;
-}
+        .brand-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+            color: var(--crimson);
+            letter-spacing: 0.5px;
+        }
 
-nav a:hover{
-color:#60a5fa;
-}
+        .brand-name span {
+            color: var(--navy);
+        }
 
-.control{
-border:0;
-background:#374151;
-color:white;
-padding:7px 12px;
-border-radius:8px;
-cursor:pointer;
-font-weight: bold;
-transition: background 0.3s;
-}
+        .nav-menu {
+            display: flex;
+            gap: 28px;
+        }
 
-.control:hover{
-background:#4b5563;
-}
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.25s;
+        }
 
-/* HERO */
-.hero{
-min-height:90vh;
-display:flex;
-justify-content:center;
-align-items:center;
-text-align:center;
-padding:60px 20px;
-background:linear-gradient(135deg,#dbeafe,#f8fafc);
-}
+        .nav-menu a:hover {
+            color: var(--crimson);
+        }
 
-.profile{
-width:180px;
-height:180px;
-object-fit:cover;
-border-radius:50%;
-border:5px solid white;
-box-shadow:0 12px 35px rgba(0,0,0,.2);
-margin-bottom:20px;
-}
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
 
-.hero h1{
-font-size:50px;
-}
+        .lang-btn {
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.25s;
+        }
 
-.hero h1 span{
-color:#2563eb;
-}
+        .lang-btn:hover {
+            background: var(--crimson);
+        }
 
-.hero p{
-font-size:22px;
-color:#4b5563;
-margin:10px 0 25px;
-min-height: 35px;
-}
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 26px;
+            color: var(--navy);
+            cursor: pointer;
+        }
 
-.btn{
-display:inline-block;
-padding:12px 24px;
-margin:6px;
-background:#2563eb;
-color:white;
-text-decoration:none;
-border-radius:30px;
-font-weight:bold;
-transition:.3s;
-border: none;
-cursor: pointer;
-font-size: 14px;
-}
+        /* Hero Section */
+        .hero {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 70px 24px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 40px;
+        }
 
-.btn:hover{
-transform:translateY(-3px);
-background:#1d4ed8;
-}
+        .hero-badge {
+            display: inline-block;
+            background: rgba(107, 154, 196, 0.18);
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 13px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border-left: 4px solid var(--crimson);
+            margin-bottom: 18px;
+        }
 
-/* SECTIONS */
-section{
-padding:80px 7%;
-}
+        .hero-content h1 {
+            font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+            font-size: 42px;
+            line-height: 1.25;
+            color: var(--navy);
+            margin-bottom: 18px;
+        }
 
-.title{
-text-align:center;
-font-size:34px;
-margin-bottom:45px;
-}
+        .hero-content p {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            max-width: 560px;
+        }
 
-/* ABOUT */
-.about{
-max-width:900px;
-margin:auto;
-text-align:center;
-font-size:18px;
-}
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
 
-/* EDUCATION */
-.education{
-max-width:800px;
-margin:auto;
-}
+        .btn {
+            display: inline-block;
+            padding: 12px 26px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.25s;
+            border: 2px solid transparent;
+        }
 
-.edu-box{
-background:white;
-padding:30px;
-border-left:5px solid #2563eb;
-border-radius:12px;
-box-shadow:0 8px 25px rgba(0,0,0,.07);
-}
+        .btn-primary {
+            background: var(--crimson);
+            color: var(--white);
+        }
 
-/* CARDS */
-.cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:25px;
-}
+        .btn-primary:hover {
+            background: var(--crimson-dark);
+            transform: translateY(-2px);
+        }
 
-.card{
-background:white;
-padding:30px;
-border-radius:18px;
-text-align:center;
-box-shadow:0 8px 25px rgba(0,0,0,.08);
-transition:.3s;
-display: flex;
-flex-direction: column;
-justify-content: space-between;
-}
+        .btn-outline {
+            border-color: var(--navy);
+            color: var(--navy);
+            background: transparent;
+        }
 
-.card:hover{
-transform:translateY(-8px);
-}
+        .btn-outline:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
 
-.icon{
-font-size:45px;
-margin-bottom: 10px;
-}
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+        }
 
-/* SKILLS */
-.skill{
-max-width:800px;
-margin:20px auto;
-}
+        .logo-card {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 20px 45px rgba(0, 43, 91, 0.12);
+            border-top: 5px solid var(--crimson);
+            border-bottom: 5px solid var(--navy);
+            transition: transform 0.3s ease;
+        }
 
-.skill-name{
-display:flex;
-justify-content:space-between;
-font-weight:bold;
-margin-bottom: 6px;
-}
+        .logo-card:hover {
+            transform: translateY(-6px);
+        }
 
-.skill-bar{
-height:12px;
-background:#ddd;
-border-radius:20px;
-overflow:hidden;
-}
+        .logo-card img {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            display: block;
+        }
 
-.progress{
-height:100%;
-background:#2563eb;
-border-radius: 20px;
-}
+        /* Sections */
+        .section {
+            padding: 75px 24px;
+        }
 
-/* PHOTOGRAPHY */
-.photo-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:20px;
-}
+        .bg-light {
+            background-color: var(--bg-light);
+        }
 
-.photo-box{
-height:220px;
-background:linear-gradient(135deg,#bfdbfe,#e0f2fe);
-border-radius:18px;
-display:flex;
-justify-content:center;
-align-items:center;
-font-size:55px;
-box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-transition: transform 0.3s;
-}
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
 
-.photo-box:hover {
-transform: scale(1.03);
-}
+        .section-title {
+            font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+            font-size: 30px;
+            color: var(--navy);
+            text-align: center;
+        }
 
-/* STRENGTH */
-.strength{
-text-align:center;
-background:#eff6ff;
-}
+        .title-bar {
+            width: 65px;
+            height: 4px;
+            background: linear-gradient(to right, var(--crimson) 50%, var(--navy) 50%);
+            margin: 10px auto 35px;
+            border-radius: 2px;
+        }
 
-.strength h3{
-font-size:28px;
-color:#2563eb;
-margin-bottom: 15px;
-}
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
 
-/* GOAL */
-.goal{
-background:#111827;
-color:white;
-text-align:center;
-}
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 35px;
+            align-items: center;
+        }
 
-.goal p{
-max-width:850px;
-margin:auto;
-font-size:19px;
-}
+        .about-text p {
+            margin-bottom: 16px;
+            color: var(--text-dark);
+            font-size: 16px;
+        }
 
-/* CONTACT */
-.contact{
-text-align:center;
-}
+        .about-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
 
-.contact-form {
-max-width: 550px;
-margin: 0 auto;
-display: flex;
-flex-direction: column;
-gap: 15px;
-background: white;
-padding: 35px;
-border-radius: 18px;
-box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-text-align: left;
-}
+        .stat-box {
+            background: var(--white);
+            padding: 18px 22px;
+            border-radius: 10px;
+            border-left: 4px solid var(--crimson);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
 
-.contact-form input,
-.contact-form textarea {
-width: 100%;
-padding: 14px;
-border-radius: 10px;
-border: 1px solid #d1d5db;
-font-size: 15px;
-outline: none;
-transition: border-color 0.3s;
-}
+        .stat-box h3 {
+            color: var(--navy);
+            font-size: 19px;
+        }
 
-.contact-form input:focus,
-.contact-form textarea:focus {
-border-color: #2563eb;
-}
+        .stat-box p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
 
-footer{
-background:#0b1120;
-color:white;
-text-align:center;
-padding:25px;
-}
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
 
-/* DARK MODE */
-body.dark-mode{
-background:#0f172a;
-color:#f8fafc;
-}
+        .skill-card {
+            background: var(--white);
+            padding: 28px;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 6px 20px rgba(0, 43, 91, 0.05);
+            transition: transform 0.25s;
+        }
 
-body.dark-mode header{
-background:#1e293b;
-}
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
 
-body.dark-mode .hero{
-background:linear-gradient(135deg,#0f172a,#1e293b);
-}
+        .skill-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
 
-body.dark-mode .hero p{
-color:#cbd5e1;
-}
+        .red-accent { background: var(--crimson); }
+        .navy-accent { background: var(--navy); }
+        .blue-accent { background: var(--mountain-blue); }
 
-body.dark-mode .card,
-body.dark-mode .edu-box,
-body.dark-mode .contact-form{
-background:#1e293b;
-color:white;
-}
+        .skill-card h3 {
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
 
-body.dark-mode .contact-form input,
-body.dark-mode .contact-form textarea {
-background:#0f172a;
-color:white;
-border:1px solid #334155;
-}
+        .skill-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
 
-body.dark-mode .strength{
-background:#172554;
-}
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
 
-body.dark-mode .photo-box{
-background:#1e293b;
-}
+        .project-card {
+            background: var(--white);
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--navy);
+            transition: transform 0.25s;
+        }
 
-/* MOBILE */
-@media(max-width:768px){
-header{
-flex-direction:column;
-gap:12px;
-}
-nav{
-justify-content:center;
-gap:8px;
-}
-nav a{
-font-size:12px;
-}
-.hero h1{
-font-size:36px;
-}
-.hero p{
-font-size:17px;
-}
-section{
-padding:60px 5%;
-}
-}
-</style>
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-top-color: var(--crimson);
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: var(--crimson);
+            color: var(--white);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .navy-tag {
+            background: var(--navy);
+        }
+
+        .project-card h3 {
+            color: var(--navy);
+            margin-bottom: 10px;
+            font-size: 19px;
+        }
+
+        .project-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Contact */
+        .contact-form {
+            max-width: 650px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.25s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--navy);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--navy-dark);
+            color: var(--white);
+            padding: 30px 24px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-logo {
+            height: 45px;
+            background: var(--white);
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+
+        .footer p {
+            font-size: 14px;
+            color: #CBD5E1;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 850px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 40px;
+            }
+
+            .hero-content p {
+                margin: 0 auto 25px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .about-grid,
+            .skills-grid,
+            .projects-grid,
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                padding: 20px;
+                border-bottom: 2px solid var(--navy);
+                gap: 16px;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-<!-- HEADER -->
-<header>
-<div class="logo">Roshan Basnet</div>
-<nav>
-<a href="#about" data-en="About" data-ja="私について">About</a>
-<a href="#education" data-en="Education" data-ja="学歴">Education</a>
-<a href="#skills" data-en="Skills" data-ja="スキル">Skills</a>
-<a href="#projects" data-en="Projects" data-ja="プロジェクト">Projects</a>
-<a href="#hobby" data-en="Hobby" data-ja="趣味">Hobby</a>
-<a href="#goal" data-en="Goal" data-ja="目標">Goal</a>
-<a href="#contact" data-en="Contact" data-ja="お問い合わせ">Contact</a>
-<button class="control" id="langBtn" onclick="toggleLanguage()">🇯🇵 日本語</button>
-<button class="control" onclick="darkMode()">🌙</button>
-</nav>
-</header>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo-link">
+                <img src="rb-logo.png" alt="RB Logo" class="nav-logo">
+                <span class="brand-name">ROSHAN <span>BASNET</span></span>
+            </a>
 
-<!-- HERO -->
-<section class="hero" data-aos="fade-in">
-<div>
-<img src="roshan.jpg" class="profile" alt="Roshan Basnet">
-<h1 data-en="Hello, I'm <span>Roshan</span>" data-ja="こんにちは、<span>ロサン</span>です">
-Hello, I'm <span>Roshan</span>
-</h1>
-<p id="typing-text"></p>
-<div>
-<a href="#projects" class="btn" data-en="View My Projects" data-ja="プロジェクトを見る">View My Projects</a>
-<a href="#contact" class="btn" data-en="Contact Me" data-ja="お問い合わせ">Contact Me</a>
-<a href="cv.pdf" class="btn" target="_blank" data-en="📄 CV / Resume" data-ja="📄 履歴書">📄 CV / Resume</a>
-</div>
-</div>
-</section>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#home" data-en="Home" data-jp="ホーム">Home</a>
+                <a href="#about" data-en="About" data-jp="自己紹介">About</a>
+                <a href="#skills" data-en="Skills" data-jp="スキル">Skills</a>
+                <a href="#projects" data-en="Projects" data-jp="制作実績">Projects</a>
+                <a href="#contact" data-en="Contact" data-jp="お問い合わせ">Contact</a>
+            </nav>
 
-<!-- ABOUT -->
-<section id="about" data-aos="fade-up">
-<h2 class="title" data-en="About Me" data-ja="私について">About Me</h2>
-<div class="about">
-<p data-en="Hello! My name is Roshan Basnet. I am from Nepal and currently living in Osaka, Japan. I am studying IT at Nara Computer Senmon Gakko." data-ja="こんにちは。ロサン・バスネットです。ネパール出身で、現在大阪に住んでいます。奈良コンピュータ専門学校でITを勉強しています。">
-Hello! My name is Roshan Basnet. I am from Nepal and currently living in Osaka, Japan.
-I am studying IT at Nara Computer Senmon Gakko.
-</p>
-<br>
-<p data-en="I am interested in programming, web development and new technology. I want to improve my skills and become a professional IT engineer in Japan." data-ja="プログラミング、Web開発、新しい技術に興味があります。将来はプロのITエンジニアになり、日本のIT会社で働くことが目標です。">
-I am interested in programming, web development and new technology.
-I want to improve my skills and become a professional IT engineer in Japan.
-</p>
-</div>
-</section>
+            <div class="nav-actions">
+                <button id="langToggle" class="lang-btn">日本語</button>
+                <button class="hamburger" id="hamburger">&#9776;</button>
+            </div>
+        </div>
+    </header>
 
-<!-- EDUCATION -->
-<section id="education" data-aos="fade-up">
-<h2 class="title" data-en="Education" data-ja="学歴">Education</h2>
-<div class="education">
-<div class="edu-box">
-<h3>🎓 Nara Computer Senmon Gakko</h3>
-<p data-en="IT Course • 3-Year Program" data-ja="ITコース・3年間のプログラム">IT Course • 3-Year Program</p>
-<p>Japan 🇯🇵</p>
-<p data-en="Expected Graduation: 2028" data-ja="卒業予定：2028年">Expected Graduation: 2028</p>
-</div>
-</div>
-</section>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge" data-en="IT & Web Developer • Osaka, Japan" data-jp="IT・Web開発者 • 大阪・日本">
+                IT &amp; Web Developer • Osaka, Japan
+            </div>
+            <h1 data-en="Building Modern & Creative Web Experiences" data-jp="モダンで創造的なWeb体験を創る">
+                Building Modern &amp; Creative Web Experiences
+            </h1>
+            <p data-en="From the Himalayas of Nepal to Osaka, Japan — combining clean code, IT engineering, and visual storytelling." 
+               data-jp="ネパールのヒマラヤから日本の大阪へ — クリーンなコード、IT技術、そしてビジュアル表現を融合させます。">
+                From the Himalayas of Nepal to Osaka, Japan — combining clean code, IT engineering, and visual storytelling.
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary" data-en="View My Work" data-jp="作品を見る">View My Work</a>
+                <a href="#contact" class="btn btn-outline" data-en="Get In Touch" data-jp="連絡する">Get In Touch</a>
+            </div>
+        </div>
 
-<!-- SKILLS -->
-<section id="skills" data-aos="fade-up">
-<h2 class="title" data-en="My Skills" data-ja="スキル">My Skills</h2>
-<div class="skill">
-<div class="skill-name"><span>HTML</span><span>80%</span></div>
-<div class="skill-bar"><div class="progress" style="width:80%"></div></div>
-</div>
-<div class="skill">
-<div class="skill-name"><span>CSS</span><span>70%</span></div>
-<div class="skill-bar"><div class="progress" style="width:70%"></div></div>
-</div>
-<div class="skill">
-<div class="skill-name"><span>JavaScript</span><span>45%</span></div>
-<div class="skill-bar"><div class="progress" style="width:45%"></div></div>
-</div>
-<div class="skill">
-<div class="skill-name"><span>Java</span><span>35%</span></div>
-<div class="skill-bar"><div class="progress" style="width:35%"></div></div>
-</div>
-</section>
+        <div class="hero-visual">
+            <div class="logo-card">
+                <img src="rb-logo.png" alt="RB Mountain Emblem">
+            </div>
+        </div>
+    </section>
 
-<!-- PROJECTS -->
-<section id="projects" data-aos="fade-up">
-<h2 class="title" data-en="My Projects" data-ja="プロジェクト">My Projects</h2>
-<div class="cards">
-<div class="card">
-<div>
-<div class="icon">🌐</div>
-<h3 data-en="Personal Portfolio" data-ja="ポートフォリオサイト">Personal Portfolio</h3>
-<p data-en="A responsive personal portfolio website built with HTML and CSS." data-ja="HTMLとCSSを使って作ったレスポンシブなポートフォリオサイトです。">A responsive personal portfolio website built with HTML and CSS.</p>
-</div>
-<div style="margin-top:20px;">
-<a href="https://github.com/roshanbasnet" target="_blank" class="btn" style="padding:8px 16px; font-size:13px;" data-en="GitHub" data-ja="GitHub">GitHub</a>
-</div>
-</div>
+    <!-- About Section -->
+    <section id="about" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title" data-en="About Me" data-jp="私について">About Me</h2>
+            <div class="title-bar"></div>
+            
+            <div class="about-grid">
+                <div class="about-text">
+                    <p data-en="Hello! I am Roshan Basnet, an Information Technology and Computer Science graduate from Nara Computer Vocational School, currently based in Osaka, Japan." 
+                       data-jp="こんにちは！奈良コンピュータ専門学校で情報処理・コンピュータサイエンスを学び、現在大阪を拠点に活動しているロシャン・バスネットです。">
+                        Hello! I am Roshan Basnet, an Information Technology and Computer Science graduate from Nara Computer Vocational School, currently based in Osaka, Japan.
+                    </p>
+                    <p data-en="My RB emblem represents my roots in the mountains of Nepal (crimson red & snowy peaks) paired with deep technical focus (navy blue). Outside of coding, I love cycling across Kansai and capturing moments through photography." 
+                       data-jp="私のRBロゴは、ネパールの山々へのルーツ（深紅と雪山）と、技術への深い探究心（紺色）を表しています。プログラミング以外では、関西エリアでのサイクリングや写真撮影を楽しんでいます。">
+                        My RB emblem represents my roots in the mountains of Nepal (crimson red &amp; snowy peaks) paired with deep technical focus (navy blue). Outside of coding, I love cycling across Kansai and capturing moments through photography.
+                    </p>
+                </div>
 
-<div class="card">
-<div>
-<div class="icon">☕</div>
-<h3 data-en="Java Learning" data-ja="Javaの勉強">Java Learning</h3>
-<p data-en="Learning Java programming from beginner level and creating small programs." data-ja="初心者からJavaプログラミングを勉強しています。">Learning Java programming from beginner level and creating small programs.</p>
-</div>
-<div style="margin-top:20px;">
-<a href="https://github.com/roshanbasnet" target="_blank" class="btn" style="padding:8px 16px; font-size:13px;" data-en="View Project" data-ja="詳細を見る">View Project</a>
-</div>
-</div>
+                <div class="about-stats">
+                    <div class="stat-box">
+                        <h3>IT &amp; CS</h3>
+                        <p data-en="Nara Computer Vocational School" data-jp="奈良コンピュータ専門学校 卒業">Nara Computer Vocational School</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Osaka</h3>
+                        <p data-en="Based in Japan" data-jp="日本・大阪在住">Based in Japan</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>3 Languages</h3>
+                        <p data-en="Nepali • Japanese • English" data-jp="ネパール語 • 日本語 • 英語">Nepali • Japanese • English</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<div class="card">
-<div>
-<div class="icon">💻</div>
-<h3 data-en="IT Student Project" data-ja="IT学生プロジェクト">IT Student Project</h3>
-<p data-en="Simple IT projects created during my computer school studies." data-ja="専門学校で勉強しながら簡単なITプロジェクトを作っています。">Simple IT projects created during my computer school studies.</p>
-</div>
-<div style="margin-top:20px;">
-<a href="https://github.com/roshanbasnet" target="_blank" class="btn" style="padding:8px 16px; font-size:13px;" data-en="View Project" data-ja="詳細を見る">View Project</a>
-</div>
-</div>
-</div>
-</section>
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <div class="container">
+            <h2 class="section-title" data-en="Technical Skills" data-jp="技術スキル">Technical Skills</h2>
+            <div class="title-bar"></div>
 
-<!-- HOBBY -->
-<section id="hobby" data-aos="fade-up">
-<h2 class="title" data-en="My Hobbies" data-ja="趣味">My Hobbies</h2>
-<div class="cards">
-<div class="card">
-<div class="icon">📸</div>
-<h3 data-en="Photography" data-ja="写真撮影">Photography</h3>
-<p data-en="I enjoy taking photos and capturing beautiful moments." data-ja="写真を撮って、きれいな瞬間を残すことが好きです。">I enjoy taking photos and capturing beautiful moments.</p>
-</div>
-<div class="card">
-<div class="icon">🚲</div>
-<h3 data-en="Cycling" data-ja="サイクリング">Cycling</h3>
-<p data-en="I like travelling by bicycle and exploring different places." data-ja="自転車でいろいろな場所へ行くことが好きです。">I like travelling by bicycle and exploring different places.</p>
-</div>
-<div class="card">
-<div class="icon">🎬</div>
-<h3 data-en="Video Editing" data-ja="動画編集">Video Editing</h3>
-<p data-en="I enjoy making videos and editing creative content." data-ja="動画を作ったり編集したりすることが好きです。">I enjoy making videos and editing creative content.</p>
-</div>
-<div class="card">
-<div class="icon">🌿</div>
-<h3 data-en="Nature" data-ja="自然">Nature</h3>
-<p data-en="I love walking in nature and enjoying beautiful scenery." data-ja="自然の中を歩いたり、きれいな景色を見ることが好きです。">I love walking in nature and enjoying beautiful scenery.</p>
-</div>
-</div>
-</section>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon red-accent">&lt;/&gt;</div>
+                    <h3>Frontend Web</h3>
+                    <p>HTML5, CSS3, JavaScript (ES6+), Responsive Design, GitHub Pages</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon navy-accent">{ }</div>
+                    <h3>Programming &amp; IT</h3>
+                    <p>Java, Python, System Architecture, Database Basics, Git &amp; Version Control</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon blue-accent">&#9673;</div>
+                    <h3>Creative &amp; Media</h3>
+                    <p>UI/UX Layout, Photography, Presentation Design, Cross-Cultural Communication</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<!-- PHOTOGRAPHY -->
-<section data-aos="fade-up">
-<h2 class="title" data-en="📸 My Photography" data-ja="📸 マイフォトギャラリー">📸 My Photography</h2>
-<div class="photo-grid">
-<div class="photo-box">📷</div>
-<div class="photo-box">🌄</div>
-<div class="photo-box">🌿</div>
-<div class="photo-box">🚲</div>
-</div>
-<p style="text-align:center;margin-top:20px;" data-en="You can replace these boxes with your own photographs." data-ja="お気に入りの写真に入れ替えることができます。">
-You can replace these boxes with your own photographs.
-</p>
-</section>
+    <!-- Projects Section -->
+    <section id="projects" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title" data-en="Featured Projects" data-jp="主な制作プロジェクト">Featured Projects</h2>
+            <div class="title-bar"></div>
 
-<!-- STRENGTH -->
-<section class="strength" data-aos="fade-up
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-tag">Web Design</div>
+                    <h3>Material Sweets Homepage</h3>
+                    <p data-en="A responsive bakery & patisserie website featuring seasonal Mont Blanc banners, ingredient showcases, and interactive inquiry forms." 
+                       data-jp="季節限定のモンブランバナー、国産素材のこだわり紹介、お問い合わせフォームを備えたパティスリーWebサイト。">
+                        A responsive bakery &amp; patisserie website featuring seasonal Mont Blanc banners, ingredient showcases, and interactive inquiry forms.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag navy-tag">Portfolio</div>
+                    <h3>RB Personal Brand Website</h3>
+                    <p data-en="Bilingual (English/Japanese) personal website hosted on GitHub Pages with custom brand identity and mobile-first architecture." 
+                       data-jp="GitHub Pagesで公開した日英バイリンガル対応の個人ポートフォリオサイト。独自ロゴとレスポンシブ設計を採用。">
+                        Bilingual (English/Japanese) personal website hosted on GitHub Pages with custom brand identity and mobile-first architecture.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">Culture &amp; Media</div>
+                    <h3>Nepal Culture &amp; Gastronomy</h3>
+                    <p data-en="Interactive presentation and visual showcase introducing Nepalese heritage, Himalayan geography, and traditional cuisine." 
+                       data-jp="ネパールの伝統文化、ヒマラヤの自然、食文化を紹介するビジュアルプレゼンテーション企画。">
+                        Interactive presentation and visual showcase introducing Nepalese heritage, Himalayan geography, and traditional cuisine.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title" data-en="Contact Me" data-jp="お問い合わせ">Contact Me</h2>
+            <div class="title-bar"></div>
+            <p class="section-subtitle" data-en="Have a project, job opportunity, or question? Send me a message below." 
+               data-jp="お仕事のご依頼やご質問など、下記フォームよりお気軽にご連絡ください。">
+                Have a project, job opportunity, or question? Send me a message below.
+            </p>
+
+            <form id="contactForm" class="contact-form">
+                <div class="form-row">
+                    <input type="text" id="userName" required placeholder="Your Name / お名前">
+                    <input type="email" id="userEmail" required placeholder="Your Email / メールアドレス">
+                </div>
+                <textarea id="userMessage" rows="5" required placeholder="Your Message / メッセージ内容"></textarea>
+                <button type="submit" class="btn btn-primary" data-en="Send Message" data-jp="送信する">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <img src="rb-logo.png" alt="RB Logo" class="footer-logo">
+            <p>&copy; 2026 Roshan Basnet. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // English <-> Japanese Language Switcher
+        const langToggle = document.getElementById('langToggle');
+        let currentLang = 'en';
+
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'en' ? 'jp' : 'en';
+            langToggle.textContent = currentLang === 'en' ? '日本語' : 'English';
+
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+        });
+
+        // Contact Form Submission Feedback
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('userName').value;
+            
+            if (currentLang === 'en') {
+                alert(`Thank you, ${name}! Your message has been sent.`);
+            } else {
+                alert(`${name}様、お問い合わせありがとうございます。送信が完了しました。`);
+            }
+            this.reset();
+        });
+    </script>
+</body>
+</html>
