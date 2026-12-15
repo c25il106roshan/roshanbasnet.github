@@ -1,724 +1,483 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Roshan Basnet | Official Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Noto+Sans+JP:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --crimson: #B30000;
-            --crimson-dark: #8A0000;
-            --navy: #002B5B;
-            --navy-dark: #001B3A;
-            --mountain-blue: #6B9AC4;
-            --bg-light: #F4F7FA;
-            --text-dark: #1E293B;
-            --text-muted: #475569;
-            --white: #FFFFFF;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Poppins', 'Noto Sans JP', sans-serif;
-            color: var(--text-dark);
-            background-color: var(--white);
-            line-height: 1.7;
-        }
-
-        /* Navbar */
-        .navbar {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(8px);
-            border-bottom: 2px solid #E2E8F0;
-            box-shadow: 0 2px 12px rgba(0, 43, 91, 0.06);
-        }
-
-        .nav-container {
-            max-width: 1150px;
-            margin: 0 auto;
-            padding: 12px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-        }
-
-        .nav-logo {
-            height: 48px;
-            width: auto;
-        }
-
-        .brand-name {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 800;
-            font-size: 20px;
-            color: var(--crimson);
-            letter-spacing: 0.5px;
-        }
-
-        .brand-name span {
-            color: var(--navy);
-        }
-
-        .nav-menu {
-            display: flex;
-            gap: 28px;
-        }
-
-        .nav-menu a {
-            text-decoration: none;
-            color: var(--navy);
-            font-weight: 600;
-            font-size: 15px;
-            transition: color 0.25s;
-        }
-
-        .nav-menu a:hover {
-            color: var(--crimson);
-        }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .lang-btn {
-            background: var(--navy);
-            color: var(--white);
-            border: none;
-            padding: 7px 14px;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 13px;
-            transition: background 0.25s;
-        }
-
-        .lang-btn:hover {
-            background: var(--crimson);
-        }
-
-        .hamburger {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 26px;
-            color: var(--navy);
-            cursor: pointer;
-        }
-
-        /* Hero Section */
-        .hero {
-            max-width: 1150px;
-            margin: 0 auto;
-            padding: 70px 24px;
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            align-items: center;
-            gap: 40px;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: rgba(107, 154, 196, 0.18);
-            color: var(--navy);
-            font-weight: 600;
-            font-size: 13px;
-            padding: 6px 14px;
-            border-radius: 20px;
-            border-left: 4px solid var(--crimson);
-            margin-bottom: 18px;
-        }
-
-        .hero-content h1 {
-            font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
-            font-size: 42px;
-            line-height: 1.25;
-            color: var(--navy);
-            margin-bottom: 18px;
-        }
-
-        .hero-content p {
-            font-size: 16px;
-            color: var(--text-muted);
-            margin-bottom: 28px;
-            max-width: 560px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 26px;
-            border-radius: 8px;
-            font-weight: 600;
-            text-decoration: none;
-            font-size: 15px;
-            cursor: pointer;
-            transition: all 0.25s;
-            border: 2px solid transparent;
-        }
-
-        .btn-primary {
-            background: var(--crimson);
-            color: var(--white);
-        }
-
-        .btn-primary:hover {
-            background: var(--crimson-dark);
-            transform: translateY(-2px);
-        }
-
-        .btn-outline {
-            border-color: var(--navy);
-            color: var(--navy);
-            background: transparent;
-        }
-
-        .btn-outline:hover {
-            background: var(--navy);
-            color: var(--white);
-        }
-
-        .hero-visual {
-            display: flex;
-            justify-content: center;
-        }
-
-        .logo-card {
-            background: var(--white);
-            padding: 35px;
-            border-radius: 24px;
-            box-shadow: 0 20px 45px rgba(0, 43, 91, 0.12);
-            border-top: 5px solid var(--crimson);
-            border-bottom: 5px solid var(--navy);
-            transition: transform 0.3s ease;
-        }
-
-        .logo-card:hover {
-            transform: translateY(-6px);
-        }
-
-        .logo-card img {
-            width: 100%;
-            max-width: 320px;
-            height: auto;
-            display: block;
-        }
-
-        /* Sections */
-        .section {
-            padding: 75px 24px;
-        }
-
-        .bg-light {
-            background-color: var(--bg-light);
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
-            font-size: 30px;
-            color: var(--navy);
-            text-align: center;
-        }
-
-        .title-bar {
-            width: 65px;
-            height: 4px;
-            background: linear-gradient(to right, var(--crimson) 50%, var(--navy) 50%);
-            margin: 10px auto 35px;
-            border-radius: 2px;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: var(--text-muted);
-            margin-bottom: 30px;
-        }
-
-        /* About */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1.3fr 0.7fr;
-            gap: 35px;
-            align-items: center;
-        }
-
-        .about-text p {
-            margin-bottom: 16px;
-            color: var(--text-dark);
-            font-size: 16px;
-        }
-
-        .about-stats {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .stat-box {
-            background: var(--white);
-            padding: 18px 22px;
-            border-radius: 10px;
-            border-left: 4px solid var(--crimson);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        }
-
-        .stat-box h3 {
-            color: var(--navy);
-            font-size: 19px;
-        }
-
-        .stat-box p {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        /* Skills */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-        }
-
-        .skill-card {
-            background: var(--white);
-            padding: 28px;
-            border-radius: 12px;
-            border: 1px solid #E2E8F0;
-            box-shadow: 0 6px 20px rgba(0, 43, 91, 0.05);
-            transition: transform 0.25s;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .skill-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 18px;
-            color: var(--white);
-            margin-bottom: 16px;
-        }
-
-        .red-accent { background: var(--crimson); }
-        .navy-accent { background: var(--navy); }
-        .blue-accent { background: var(--mountain-blue); }
-
-        .skill-card h3 {
-            color: var(--navy);
-            margin-bottom: 8px;
-        }
-
-        .skill-card p {
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        /* Projects */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-        }
-
-        .project-card {
-            background: var(--white);
-            padding: 28px;
-            border-radius: 12px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
-            border-top: 4px solid var(--navy);
-            transition: transform 0.25s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            border-top-color: var(--crimson);
-        }
-
-        .project-tag {
-            display: inline-block;
-            background: var(--crimson);
-            color: var(--white);
-            font-size: 12px;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 4px;
-            margin-bottom: 12px;
-        }
-
-        .navy-tag {
-            background: var(--navy);
-        }
-
-        .project-card h3 {
-            color: var(--navy);
-            margin-bottom: 10px;
-            font-size: 19px;
-        }
-
-        .project-card p {
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        /* Contact */
-        .contact-form {
-            max-width: 650px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-
-        .contact-form input,
-        .contact-form textarea {
-            width: 100%;
-            padding: 13px 16px;
-            border: 1.5px solid #CBD5E1;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 15px;
-            outline: none;
-            transition: border-color 0.25s;
-        }
-
-        .contact-form input:focus,
-        .contact-form textarea:focus {
-            border-color: var(--navy);
-        }
-
-        /* Footer */
-        .footer {
-            background: var(--navy-dark);
-            color: var(--white);
-            padding: 30px 24px;
-            text-align: center;
-        }
-
-        .footer-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .footer-logo {
-            height: 45px;
-            background: var(--white);
-            padding: 4px 8px;
-            border-radius: 8px;
-        }
-
-        .footer p {
-            font-size: 14px;
-            color: #CBD5E1;
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 850px) {
-            .hero {
-                grid-template-columns: 1fr;
-                text-align: center;
-                padding-top: 40px;
-            }
-
-            .hero-content p {
-                margin: 0 auto 25px;
-            }
-
-            .hero-buttons {
-                justify-content: center;
-            }
-
-            .about-grid,
-            .skills-grid,
-            .projects-grid,
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-
-            .nav-menu {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 72px;
-                left: 0;
-                width: 100%;
-                background: var(--white);
-                padding: 20px;
-                border-bottom: 2px solid var(--navy);
-                gap: 16px;
-            }
-
-            .nav-menu.active {
-                display: flex;
-            }
-
-            .hamburger {
-                display: block;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Dev | IT Student & Developer</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --border: rgba(148, 163, 184, 0.18);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --border: rgba(15, 23, 42, 0.12);
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 56px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 60ch;
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-input {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      min-width: 210px;
+    }
+
+    .search-input:focus {
+      outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip.active, .chip:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.btn) {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">&lt;DevPortfolio /&gt;</a>
+      <nav class="nav-links">
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="btn" type="button" aria-label="Toggle theme">🌙 Theme</button>
+      </nav>
+    </div>
+  </header>
 
-    <!-- Navigation Bar -->
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="#home" class="logo-link">
-                <img src="rb-logo.png" alt="RB Logo" class="nav-logo">
-                <span class="brand-name">ROSHAN <span>BASNET</span></span>
-            </a>
-
-            <nav class="nav-menu" id="navMenu">
-                <a href="#home" data-en="Home" data-jp="ホーム">Home</a>
-                <a href="#about" data-en="About" data-jp="自己紹介">About</a>
-                <a href="#skills" data-en="Skills" data-jp="スキル">Skills</a>
-                <a href="#projects" data-en="Projects" data-jp="制作実績">Projects</a>
-                <a href="#contact" data-en="Contact" data-jp="お問い合わせ">Contact</a>
-            </nav>
-
-            <div class="nav-actions">
-                <button id="langToggle" class="lang-btn">日本語</button>
-                <button class="hamburger" id="hamburger">&#9776;</button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <div class="hero-badge" data-en="IT & Web Developer • Osaka, Japan" data-jp="IT・Web開発者 • 大阪・日本">
-                IT &amp; Web Developer • Osaka, Japan
-            </div>
-            <h1 data-en="Building Modern & Creative Web Experiences" data-jp="モダンで創造的なWeb体験を創る">
-                Building Modern &amp; Creative Web Experiences
-            </h1>
-            <p data-en="From the Himalayas of Nepal to Osaka, Japan — combining clean code, IT engineering, and visual storytelling." 
-               data-jp="ネパールのヒマラヤから日本の大阪へ — クリーンなコード、IT技術、そしてビジュアル表現を融合させます。">
-                From the Himalayas of Nepal to Osaka, Japan — combining clean code, IT engineering, and visual storytelling.
-            </p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn btn-primary" data-en="View My Work" data-jp="作品を見る">View My Work</a>
-                <a href="#contact" class="btn btn-outline" data-en="Get In Touch" data-jp="連絡する">Get In Touch</a>
-            </div>
-        </div>
-
-        <div class="hero-visual">
-            <div class="logo-card">
-                <img src="rb-logo.png" alt="RB Mountain Emblem">
-            </div>
-        </div>
+  <main class="container">
+    <section class="hero">
+      <span class="badge">IT Student • Web &amp; Software Enthusiast</span>
+      <h1>Building clean, smart solutions for the web.</h1>
+      <p>
+        I am an Information Technology student learning full-stack development, cloud fundamentals,
+        and practical problem-solving. Explore my technical skills and student projects below.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View Projects</a>
+        <a class="btn" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+      </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="section bg-light">
-        <div class="container">
-            <h2 class="section-title" data-en="About Me" data-jp="私について">About Me</h2>
-            <div class="title-bar"></div>
-            
-            <div class="about-grid">
-                <div class="about-text">
-                    <p data-en="Hello! I am Roshan Basnet, an Information Technology and Computer Science graduate from Nara Computer Vocational School, currently based in Osaka, Japan." 
-                       data-jp="こんにちは！奈良コンピュータ専門学校で情報処理・コンピュータサイエンスを学び、現在大阪を拠点に活動しているロシャン・バスネットです。">
-                        Hello! I am Roshan Basnet, an Information Technology and Computer Science graduate from Nara Computer Vocational School, currently based in Osaka, Japan.
-                    </p>
-                    <p data-en="My RB emblem represents my roots in the mountains of Nepal (crimson red & snowy peaks) paired with deep technical focus (navy blue). Outside of coding, I love cycling across Kansai and capturing moments through photography." 
-                       data-jp="私のRBロゴは、ネパールの山々へのルーツ（深紅と雪山）と、技術への深い探究心（紺色）を表しています。プログラミング以外では、関西エリアでのサイクリングや写真撮影を楽しんでいます。">
-                        My RB emblem represents my roots in the mountains of Nepal (crimson red &amp; snowy peaks) paired with deep technical focus (navy blue). Outside of coding, I love cycling across Kansai and capturing moments through photography.
-                    </p>
-                </div>
+    <section id="skills">
+      <div class="section-head">
+        <h2>Core Tech Stack</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="card">
+          <h3>Frontend &amp; UI</h3>
+          <p>HTML5, CSS3, JavaScript (ES6+), responsive layouts, and accessible interfaces.</p>
+        </div>
+        <div class="card">
+          <h3>Programming &amp; Logic</h3>
+          <p>Python, C/C++, data structures, problem solving, and clean modular code.</p>
+        </div>
+        <div class="card">
+          <h3>Tools &amp; Version Control</h3>
+          <p>Git, GitHub, GitHub Pages, VS Code, Linux CLI, and basic SQL databases.</p>
+        </div>
+      </div>
+    </section>
 
-                <div class="about-stats">
-                    <div class="stat-box">
-                        <h3>IT &amp; CS</h3>
-                        <p data-en="Nara Computer Vocational School" data-jp="奈良コンピュータ専門学校 卒業">Nara Computer Vocational School</p>
-                    </div>
-                    <div class="stat-box">
-                        <h3>Osaka</h3>
-                        <p data-en="Based in Japan" data-jp="日本・大阪在住">Based in Japan</p>
-                    </div>
-                    <div class="stat-box">
-                        <h3>3 Languages</h3>
-                        <p data-en="Nepali • Japanese • English" data-jp="ネパール語 • 日本語 • 英語">Nepali • Japanese • English</p>
-                    </div>
-                </div>
+    <section id="projects">
+      <div class="section-head">
+        <h2>Smart Project Showcase</h2>
+        <div class="controls">
+          <input id="searchInput" class="search-input" type="search" placeholder="Search projects or stack..." />
+          <div class="filter-group" id="filterChips">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="web">Web</button>
+            <button class="chip" data-filter="python">Python</button>
+            <button class="chip" data-filter="tools">Tools</button>
+          </div>
+        </div>
+      </div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <section id="contact">
+      <div class="card">
+        <h2>Let's Connect</h2>
+        <p style="margin-top: 8px;">
+          Open to internships, collaborative IT projects, and learning opportunities.
+        </p>
+        <div class="hero-actions" style="margin-top: 16px;">
+          <a class="btn btn-primary" href="mailto:your.email@example.com">Email Me</a>
+          <a class="btn" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
+      <span>© <span id="year"></span> Your Name. Hosted on GitHub Pages.</span>
+      <span>Built with HTML, CSS &amp; Vanilla JS</span>
+    </div>
+  </footer>
+
+  <script>
+    const projects = [
+      {
+        title: "Smart Study Planner",
+        category: "web",
+        description: "Task and exam schedule organizer with priority tags and local browser persistence.",
+        tags: ["HTML", "CSS", "JavaScript"]
+      },
+      {
+        title: "Log File Analyzer CLI",
+        category: "python",
+        description: "Python script that parses server logs, flags error spikes, and exports summaries.",
+        tags: ["Python", "Automation", "Regex"]
+      },
+      {
+        title: "JSON & Regex Quick Lab",
+        category: "tools",
+        description: "Lightweight browser utility for formatting JSON payloads and testing regex patterns.",
+        tags: ["JavaScript", "Developer Tool"]
+      },
+      {
+        title: "Campus Event Portal",
+        category: "web",
+        description: "Responsive event listing interface for student tech workshops and hackathons.",
+        tags: ["HTML", "CSS", "UI Design"]
+      }
+    ];
+
+    const grid = document.getElementById("projectsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const chips = document.querySelectorAll(".chip");
+    const themeToggle = document.getElementById("themeToggle");
+    const root = document.documentElement;
+
+    let activeFilter = "all";
+
+    function renderProjects() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = projects.filter((p) => {
+        const matchesCategory = activeFilter === "all" || p.category === activeFilter;
+        const matchesQuery =
+          p.title.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.tags.some((t) => t.toLowerCase().includes(q));
+        return matchesCategory && matchesQuery;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card"><p>No matching projects found.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (p) => `
+          <article class="card">
+            <h3>${p.title}</h3>
+            <p>${p.description}</p>
+            <div class="tags">
+              ${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
             </div>
-        </div>
-    </section>
+          </article>
+        `
+        )
+        .join("");
+    }
 
-    <!-- Skills Section -->
-    <section id="skills" class="section">
-        <div class="container">
-            <h2 class="section-title" data-en="Technical Skills" data-jp="技術スキル">Technical Skills</h2>
-            <div class="title-bar"></div>
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeFilter = chip.dataset.filter;
+        renderProjects();
+      });
+    });
 
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon red-accent">&lt;/&gt;</div>
-                    <h3>Frontend Web</h3>
-                    <p>HTML5, CSS3, JavaScript (ES6+), Responsive Design, GitHub Pages</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon navy-accent">{ }</div>
-                    <h3>Programming &amp; IT</h3>
-                    <p>Java, Python, System Architecture, Database Basics, Git &amp; Version Control</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon blue-accent">&#9673;</div>
-                    <h3>Creative &amp; Media</h3>
-                    <p>UI/UX Layout, Photography, Presentation Design, Cross-Cultural Communication</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    searchInput.addEventListener("input", renderProjects);
 
-    <!-- Projects Section -->
-    <section id="projects" class="section bg-light">
-        <div class="container">
-            <h2 class="section-title" data-en="Featured Projects" data-jp="主な制作プロジェクト">Featured Projects</h2>
-            <div class="title-bar"></div>
+    // Theme persistence
+    const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+    root.setAttribute("data-theme", savedTheme);
+    themeToggle.textContent = savedTheme === "dark" ? "☀️ Light" : "🌙 Dark";
 
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-tag">Web Design</div>
-                    <h3>Material Sweets Homepage</h3>
-                    <p data-en="A responsive bakery & patisserie website featuring seasonal Mont Blanc banners, ingredient showcases, and interactive inquiry forms." 
-                       data-jp="季節限定のモンブランバナー、国産素材のこだわり紹介、お問い合わせフォームを備えたパティスリーWebサイト。">
-                        A responsive bakery &amp; patisserie website featuring seasonal Mont Blanc banners, ingredient showcases, and interactive inquiry forms.
-                    </p>
-                </div>
+    themeToggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("portfolio-theme", next);
+      themeToggle.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
+    });
 
-                <div class="project-card">
-                    <div class="project-tag navy-tag">Portfolio</div>
-                    <h3>RB Personal Brand Website</h3>
-                    <p data-en="Bilingual (English/Japanese) personal website hosted on GitHub Pages with custom brand identity and mobile-first architecture." 
-                       data-jp="GitHub Pagesで公開した日英バイリンガル対応の個人ポートフォリオサイト。独自ロゴとレスポンシブ設計を採用。">
-                        Bilingual (English/Japanese) personal website hosted on GitHub Pages with custom brand identity and mobile-first architecture.
-                    </p>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-tag">Culture &amp; Media</div>
-                    <h3>Nepal Culture &amp; Gastronomy</h3>
-                    <p data-en="Interactive presentation and visual showcase introducing Nepalese heritage, Himalayan geography, and traditional cuisine." 
-                       data-jp="ネパールの伝統文化、ヒマラヤの自然、食文化を紹介するビジュアルプレゼンテーション企画。">
-                        Interactive presentation and visual showcase introducing Nepalese heritage, Himalayan geography, and traditional cuisine.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section">
-        <div class="container">
-            <h2 class="section-title" data-en="Contact Me" data-jp="お問い合わせ">Contact Me</h2>
-            <div class="title-bar"></div>
-            <p class="section-subtitle" data-en="Have a project, job opportunity, or question? Send me a message below." 
-               data-jp="お仕事のご依頼やご質問など、下記フォームよりお気軽にご連絡ください。">
-                Have a project, job opportunity, or question? Send me a message below.
-            </p>
-
-            <form id="contactForm" class="contact-form">
-                <div class="form-row">
-                    <input type="text" id="userName" required placeholder="Your Name / お名前">
-                    <input type="email" id="userEmail" required placeholder="Your Email / メールアドレス">
-                </div>
-                <textarea id="userMessage" rows="5" required placeholder="Your Message / メッセージ内容"></textarea>
-                <button type="submit" class="btn btn-primary" data-en="Send Message" data-jp="送信する">Send Message</button>
-            </form>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <img src="rb-logo.png" alt="RB Logo" class="footer-logo">
-            <p>&copy; 2026 Roshan Basnet. All Rights Reserved.</p>
-        </div>
-    </footer>
-
-    <script>
-        // Mobile Menu Toggle
-        const hamburger = document.getElementById('hamburger');
-        const navMenu = document.getElementById('navMenu');
-
-        hamburger.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-        });
-
-        // Close mobile menu when a link is clicked
-        document.querySelectorAll('.nav-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('active');
-            });
-        });
-
-        // English <-> Japanese Language Switcher
-        const langToggle = document.getElementById('langToggle');
-        let currentLang = 'en';
-
-        langToggle.addEventListener('click', () => {
-            currentLang = currentLang === 'en' ? 'jp' : 'en';
-            langToggle.textContent = currentLang === 'en' ? '日本語' : 'English';
-
-            document.querySelectorAll('[data-en]').forEach(el => {
-                el.textContent = el.getAttribute(`data-${currentLang}`);
-            });
-        });
-
-        // Contact Form Submission Feedback
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const name = document.getElementById('userName').value;
-            
-            if (currentLang === 'en') {
-                alert(`Thank you, ${name}! Your message has been sent.`);
-            } else {
-                alert(`${name}様、お問い合わせありがとうございます。送信が完了しました。`);
-            }
-            this.reset();
-        });
-    </script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProjects();
+  </script>
 </body>
 </html>
